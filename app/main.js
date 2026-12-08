@@ -1,9 +1,9 @@
 import { startBackground } from "./bg.js?v=20260404b";
-import { renderDndShowcase, mountDndShowcase } from "./dnd-showcase.js?v=20261113-gm-gallery";
-import { createSiteNavigation, resolveSiteRoute } from "./site-navigation.js?v=20261124-quote-ending";
-import { renderPluginCatalogue } from "./plugin-catalogue.js?v=20261122-product-pricing";
+import { renderDndShowcase, mountDndShowcase } from "./dnd-showcase.js?v=20261208-gallery-preview";
+import { createSiteNavigation, resolveSiteRoute } from "./site-navigation.js?v=20261208-gallery-preview";
+import { renderPluginCatalogue } from "./plugin-catalogue.js?v=20261207-shared-hover";
 import { renderContact, mountContact } from "./contact.js?v=20261124-audio-extras";
-import { renderHomeNews, mountHomeNews } from "./home-news.js?v=20261124-quote-ending";
+import { renderHomeNews, mountHomeNews } from "./home-news.js?v=20261208-gallery-preview";
 import { bindPressActions } from "./press-action.js?v=20261120-touch-taps";
 import { mountPreviewGate } from "./preview-gate.js?v=20261121-outside-footer";
 
@@ -76,15 +76,15 @@ function renderVisualizerBadges() {
             ${modes.map(({ mode, title: modeTitle, image, description }) => {
               const href = `./visualizers.html?family=${family}&mode=${mode}`;
               return `
-                <article class="visualizerBadge">
-                  <a class="visualizerBadgeImage" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Open ${modeTitle} (opens in a new window)">
+                <a class="visualizerBadge" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Open ${modeTitle} (opens in a new window)">
+                  <span class="visualizerBadgeImage">
                     <img src="./assets/products/visualizers/${encodeURIComponent(image)}" alt="${modeTitle} visualizer preview" width="1080" height="1080" loading="lazy" decoding="async" />
-                  </a>
+                  </span>
                   <div class="visualizerBadgeCopy">
-                    <h4><a href="${href}" target="_blank" rel="noopener noreferrer" title="Opens in a new window">${modeTitle}</a></h4>
+                    <h4>${modeTitle}</h4>
                     <p>${description}</p>
                   </div>
-                </article>
+                </a>
               `;
             }).join("")}
           </div>
@@ -222,7 +222,7 @@ function render() {
       if (!cancelled) content.innerHTML = '<p class="musicLoadStatus" role="status">The releases could not be loaded. Please reload the page to try again.</p>';
     });
   }
-  if (route === "dnd") mountDndShowcase(content);
+  if (route === "dnd") cleanupPage = mountDndShowcase(content);
 
   if (route === "about") cleanupPage = mountContact(content);
 

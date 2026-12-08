@@ -418,8 +418,14 @@ body {
 
 .dndGalleryImageLink {
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   background: #101312;
+  cursor: zoom-in;
 }
+.dndGalleryImageLink:focus-visible { box-shadow: inset 0 0 0 2px var(--ull-accent); }
+.dndGalleryImageLink:focus-visible .dndGalleryImage { outline: 2px solid var(--ull-accent); outline-offset: -2px; }
 
 .dndGalleryImage {
   display: block;
@@ -661,6 +667,14 @@ a:visited {
   border-color: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
+
+/* Product-specific interaction accents use the official brand token. */
+@media (hover: hover) and (pointer: fine) {
+  .dndIntro .dndPlay:hover { border-color: var(--ull-accent); }
+  .dndGallery .dndGalleryArrow:hover { color: var(--ull-accent); border-color: var(--ull-accent); }
+}
+.dndIntro .dndPlay:is(:active, :focus-visible, .isPressing) { border-color: var(--ull-accent); }
+.dndGallery .dndGalleryArrow:is(:active, :focus-visible, .isPressing) { color: var(--ull-accent); border-color: var(--ull-accent); }
 
 .softActionBtnSmall {
   min-height: 40px;
@@ -917,6 +931,9 @@ a:visited {
   gap: 18px;
   padding-bottom: 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .visualizerBadge:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -925,19 +942,30 @@ a:visited {
   display: block;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: #08080a;
-  transition: border-color 150ms ease;
+  transform: scale(1);
+  transform-origin: center;
+  transition: border-color 150ms ease, transform 350ms cubic-bezier(.16, 1, .3, 1);
 }
 
 .visualizerBadgeImage img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.visualizerBadgeCopy h4 { margin: 0 0 9px; color: #fff; font-size: 20px; line-height: 1.2; }
+/* The image, copy and internal gaps share one native link. */
 @media (hover: hover) and (pointer: fine) {
-  .visualizerBadgeImage:hover { border-color: rgba(255, 255, 255, 0.8); }
+  .visualizerBadge:hover .visualizerBadgeImage {
+    border-color: var(--ull-accent);
+    transform: scale(1.05);
+    transition: border-color 150ms ease, transform 250ms cubic-bezier(0, 1, 0, 1);
+  }
+  .visualizerBadge:hover h4 { color: var(--ull-accent); }
 }
-.visualizerBadgeCopy h4 { margin: 0 0 9px; font-size: 20px; line-height: 1.2; }
-.visualizerBadgeCopy a { color: #fff; text-decoration: none; text-underline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) {
-  .visualizerBadgeCopy a:hover { text-decoration: underline; }
+.visualizerBadge:focus-visible { outline: none; }
+.visualizerBadge:is(:active, :focus-visible) h4 { color: var(--ull-accent); }
+.visualizerBadge:is(:active, :focus-visible) .visualizerBadgeImage { border-color: var(--ull-accent); }
+.visualizerBadge:focus-visible .visualizerBadgeImage { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .visualizerBadge .visualizerBadgeImage,
+  .visualizerBadge:is(:hover, :focus-visible) .visualizerBadgeImage { transform: none; transition: none; }
 }
-.visualizerBadge a:focus-visible { outline: none; }
 .visualizerBadgeCopy p { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 14px; line-height: 1.6; }
 
 @media (max-width: 800px) {
@@ -1180,12 +1208,14 @@ a:visited {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .skinBadgeImage:hover { border-color: rgba(255, 255, 255, 0.8); }
+  .skinBadgeImage:hover, .skinBadge .skinDownload:hover { border-color: var(--ull-accent); }
 }
 .skinBadgeImage img { display: block; width: 100%; height: auto; }
 .skinBadge h3 { margin: 0; font-size: 20px; line-height: 1.2; text-align: center; }
 .skinBadge .skinDownload { width: fit-content; min-height: 42px; gap: 10px; font-size: 14px; }
 .skinDownload svg { flex-shrink: 0; }
+.skinBadgeImage:is(:active, :focus-visible, .isPressing),
+.skinBadge .skinDownload:is(:active, :focus-visible, .isPressing) { border-color: var(--ull-accent); }
 
 .skinBadge a:focus-visible,
 .skinBadge button:focus-visible,
@@ -1284,6 +1314,16 @@ html:has(.skinPreview[open]) { overflow: hidden; }
   .skinPreviewArrow svg { width: 32px; height: 52px; }
   .skinPreviewClose { right: 16px; }
 }
+
+/* GM screenshots use the same responsive viewer as skins, with brand accents. */
+.dndPreview .skinPreviewArrow { color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .dndPreview .skinPreviewArrow:hover,
+  .dndPreview .skinPreviewClose:hover { color: var(--ull-accent); }
+}
+.dndPreview .skinPreviewArrow:is(:active, :focus-visible),
+.dndPreview .skinPreviewClose:is(:active, :focus-visible) { color: var(--ull-accent); }
+.dndPreview .skinPreviewClose:is(:active, :focus-visible) { border-color: var(--ull-accent); }
 
 .skinLicenceNote { margin: 8px 0 0; color: #aaa; font-size: 13px; line-height: 1.6; text-align: center; }
 .skinLicenceNote a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }

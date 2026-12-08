@@ -223,6 +223,19 @@ a.newsBadge { cursor: pointer; -webkit-user-select: none; user-select: none; }
   border: 0;
   border-radius: 0;
 }
+/* Static Blender reflection sits above the live images and transition canvases.
+   It never receives pointer events and adds no runtime animation/filter work. */
+.homeIntro::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: 2;
+  background:
+    url('../assets/home-panel/home-screen-corner-glint-20261207.webp?v=3') right bottom / min(38%, 360px) auto no-repeat,
+    url('../assets/home-panel/home-screen-reflection-20261207.webp?v=2') center / cover no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
 .homePanelArt {
   position: absolute;
   inset: 0;
@@ -351,6 +364,7 @@ a.newsBadge { cursor: pointer; -webkit-user-select: none; user-select: none; }
     border-radius: 16px;
   }
   .homePanelArt { display: none; }
+  .homeIntro::after { content: none; background-image: none; }
   .homeWelcome { display: block; min-height: 0; }
   .homeOverview {
     margin-top: 24px;

@@ -73,15 +73,31 @@ export function renderDndShowcase() {
           <button class="softActionBtn dndGalleryArrow" type="button" data-gallery-next aria-label="Next image" aria-controls="dndGallerySlide"><span aria-hidden="true">→</span></button>
         </div>
         <figure id="dndGallerySlide" class="dndGallerySlide" aria-roledescription="slide" aria-label="1 of ${slides.length}">
-          <a class="dndGalleryImageLink" data-gallery-fullsize href="${imageRoot}${first.image}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot (opens in a new window)">
+          <button class="dndGalleryImageLink" type="button" data-gallery-preview aria-haspopup="dialog" aria-controls="dndPreview" aria-label="Enlarge screenshot: ${first.title}">
             <img class="dndGalleryImage" data-gallery-image src="${imageRoot}${first.image}" alt="${first.alt}" width="1600" height="1000" decoding="async" />
-          </a>
+          </button>
           <figcaption class="dndGalleryCaption" aria-live="polite" aria-atomic="true">
             <h3 data-gallery-title>${first.title}</h3>
             <p data-gallery-description>${first.description}</p>
           </figcaption>
         </figure>
       </section>
+
+      <dialog class="skinPreview dndPreview" id="dndPreview" aria-label="Ull Hexa GM Console image viewer">
+        <button class="skinPreviewClose" type="button" aria-label="Close image viewer" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+        <div class="skinPreviewStage">
+          <button class="skinPreviewArrow" type="button" data-preview-previous aria-label="Previous screenshot">
+            <svg width="40" height="64" viewBox="0 0 48 72" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M38 8 10 36 38 64" /></svg>
+          </button>
+          <img class="skinPreviewImage" alt="" width="1600" height="1000" decoding="async" />
+          <button class="skinPreviewArrow" type="button" data-preview-next aria-label="Next screenshot">
+            <svg width="40" height="64" viewBox="0 0 48 72" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 8 38 36 10 64" /></svg>
+          </button>
+        </div>
+        <p class="visuallyHidden" data-preview-status aria-live="polite" aria-atomic="true"></p>
+      </dialog>
 
       <footer class="dndNotice">
         <p><strong>Independence notice:</strong> Ull Hexa is not affiliated with, endorsed by, or sponsored by Wizards of the Coast.</p>
@@ -95,7 +111,12 @@ export function mountDndShowcase(root) {
   const gallery = root.querySelector(".dndGallery");
   if (!gallery) return;
   const image = gallery.querySelector("[data-gallery-image]");
-  const fullsize = gallery.querySelector("[data-gallery-fullsize]");
+  const opener = gallery.querySelector("[data-gallery-preview]");
+  const dialog = root.querySelector("#dndPreview");
+  // Keep the fixed viewer independent of the catalogue grid and content frame.
+  root.ownerDocument.body.append(dialog);
+  const previewImage = dialog.querySelector(".skinPreviewImage");
+  const previewStatus = dialog.querySelector("[data-preview-status]");
   const title = gallery.querySelector("[data-gallery-title]");
   const description = gallery.querySelector("[data-gallery-description]");
   const count = gallery.querySelector("[data-gallery-count]");
@@ -105,8 +126,14 @@ export function mountDndShowcase(root) {
   const show = next => {
     index = (next + slides.length) % slides.length;
     const slide = slides[index];
-    image.src = fullsize.href = imageRoot + slide.image;
+    image.src = imageRoot + slide.image;
     image.alt = slide.alt;
+    opener.setAttribute("aria-label", `Enlarge screenshot: ${slide.title}`);
+    if (dialog.open) {
+      previewImage.src = imageRoot + slide.image;
+      previewImage.alt = slide.alt;
+      previewStatus.textContent = `${slide.title}, ${index + 1} of ${slides.length}`;
+    }
     title.textContent = slide.title;
     description.textContent = slide.description;
     count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
@@ -115,13 +142,39 @@ export function mountDndShowcase(root) {
 
   gallery.querySelector("[data-gallery-previous]").addEventListener("click", () => show(index - 1));
   gallery.querySelector("[data-gallery-next]").addEventListener("click", () => show(index + 1));
-  gallery.addEventListener("keydown", event => {
+  const navigateWithKeys = event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: slides.length - 1 }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    event.stopPropagation();
     show(next);
+  };
+  gallery.addEventListener("keydown", navigateWithKeys);
+  dialog.addEventListener("keydown", navigateWithKeys);
+  opener.addEventListener("click", () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    show(index);
   });
+  dialog.querySelector("[data-preview-previous]").addEventListener("click", () => show(index - 1));
+  dialog.querySelector("[data-preview-next]").addEventListener("click", () => show(index + 1));
+  dialog.querySelector(".skinPreviewClose").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (opener.isConnected) opener.focus({ preventScroll: true });
+  });
+  let pressedOutside = false;
+  dialog.addEventListener("pointerdown", event => { pressedOutside = event.target === dialog; });
+  dialog.addEventListener("pointercancel", () => { pressedOutside = false; });
+  dialog.addEventListener("click", event => {
+    if (pressedOutside && event.target === dialog) dialog.close();
+    pressedOutside = false;
+  });
+  // Release the native modal and scroll lock before a route replaces the page.
+  return () => {
+    if (dialog.open) dialog.close();
+    dialog.remove();
+  };
 }
 
 // Shared source for the small homepage previews.
