@@ -1,4 +1,4 @@
-import { plugins } from "./plugins-data.js?v=20261120-private-metadata";
+import { plugins } from "./plugins-data.js?v=20261208-support-email";
 
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

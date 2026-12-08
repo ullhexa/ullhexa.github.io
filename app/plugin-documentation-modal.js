@@ -35,8 +35,8 @@ export function mountPluginDocumentation(root, plugin) {
     body.setAttribute('aria-busy', 'true');
     body.innerHTML = '<p role="status">Loading user guide and licence…</p>';
     try {
-      // A revised installer can retain its version while its bundled documents change.
-      const revision = plugin.download?.sha256 || plugin.version;
+      // Online contact corrections can precede a new installer; version them separately.
+      const revision = [plugin.download?.sha256 || plugin.version, plugin.documentationRevision].filter(Boolean).join('-');
       const response = await fetch(`${plugin.page}documentation/?v=${encodeURIComponent(revision)}`);
       if (!response.ok) throw new Error(`Documentation unavailable (${response.status})`);
       const source = new DOMParser().parseFromString(await response.text(), 'text/html');

@@ -10,6 +10,7 @@ export const plugins = [{
   "summary": "A notes and task-list plugin that saves directly with your DAW project. Mix notes, reusable checklists and unfinished ideas, right where you left them.",
   "description": "Keep mix notes, arrangement reminders and checklists inside your DAW. Your tasks are saved with your project, ready when you return.",
   "kind": "A free task-list plugin by Ull Hexa.",
+  "documentationRevision": "20261208-support-email",
   "version": "1.0.10",
   "formats": "VST3 · Audio Unit",
   "page": "/plugins/daw-txt/",
@@ -132,7 +133,7 @@ export const plugins = [{
     "Save your DAW project to keep your tasks and notes."
   ],
   "documentation": "/Library/Application Support/Ull Hexa/DAW-TXT/Documentation",
-  "contact": "ullhexa.music@gmail.com"
+  "contact": "ullhexa@ik.me"
 }, {
   "id": "headaxis",
   subtitle: "3D audio spatializer",
@@ -141,6 +142,7 @@ export const plugins = [{
   "summary": "A 3D audio spatializer with an interactive head, adjustable distance and optional floor reflections. A visual, hands-on approach to placing sound in space.",
   "description": "Rotate the head to move the perceived direction of a sound. Ullhexa HeadAxis combines direction-dependent filtering, ear timing and level cues, with optional floor reflections and distance shaping. Use it for focused sources, stereo textures or separate left and right material.",
   "kind": "Free · Head-controlled 3D audio spatialization.",
+  "documentationRevision": "20261208-support-email",
   "version": "1.0.0",
   "formats": "VST3 · Audio Unit",
   "page": "/plugins/headaxis/",
@@ -242,7 +244,7 @@ export const plugins = [{
     "Select Speakers or Headphones in settings. Drag the head to adjust direction and use Z for distance."
   ],
   "documentation": "/Library/Application Support/Ull Hexa/HeadAxis/Documentation/",
-  "contact": "ullhexa.music@gmail.com"
+  "contact": "ullhexa@ik.me"
 }, {
   "id": "iiiipole",
   subtitle: "Four-pole analog-style ladder filter",
@@ -251,6 +253,7 @@ export const plugins = [{
   "summary": "A four-pole analog-style ladder filter with drive, split resonance and four editable modulation curves for resonant sweeps, rhythmic patterns and experimental textures.",
   "description": "Ullhexa IIIIPole combines a nonlinear ladder low-pass filter with level-managed drive, split resonance peaks and four editable modulation curves. Use it for resonant sweeps, rhythmic filtering, stepped textures or MIDI-controlled movement.",
   "kind": "Free · Four-pole analog-style filtering with editable modulation.",
+  "documentationRevision": "20261208-support-email",
   "version": "1.0.0",
   "formats": "VST3 · Audio Unit",
   "page": "/plugins/iiiipole/",
@@ -352,7 +355,7 @@ export const plugins = [{
     "Open the Ull Hexa logo for controls and MIDI routing guidance. To use MIDI controls, route a MIDI track to the plugin as described by your DAW."
   ],
   "documentation": "/Library/Application Support/Ull Hexa/IIIIPole/Documentation/",
-  "contact": "ullhexa.music@gmail.com"
+  "contact": "ullhexa@ik.me"
 }, {
   "id": "micronudge",
   "subtitle": "Timing, phase alignment and split-band VCA",
@@ -361,6 +364,7 @@ export const plugins = [{
   "summary": "A kick-and-bass alignment plugin with stereo timing and phase control, a synced oscilloscope and a split-band VCA for precise alignment and rhythmic volume shaping.",
   "description": "Align kick and bass with stereo offset, phase rotation and a project-synced oscilloscope. Shape your signal with editable attenuation envelopes, or split it into low and high bands with independent envelope timing.",
   "kind": "Free · Timing, phase and volume shaping.",
+  "documentationRevision": "20261208-support-email",
   "version": "1.0.2",
   "formats": "VST3 · Audio Unit",
   "page": "/plugins/micronudge/",
@@ -509,5 +513,5 @@ export const plugins = [{
     "Route the kick or reference track to the plugin's sidechain input, then open Scope to compare waveforms while adjusting offset and phase."
   ],
   "documentation": "/Library/Application Support/Ull Hexa/MicroNudge/Documentation",
-  "contact": "ullhexa.music@gmail.com"
+  "contact": "ullhexa@ik.me"
 }];
