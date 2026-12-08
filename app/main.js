@@ -1,9 +1,9 @@
 import { startBackground } from "./bg.js?v=20260404b";
 import { renderDndShowcase, mountDndShowcase } from "./dnd-showcase.js?v=20261208-gallery-preview";
-import { createSiteNavigation, resolveSiteRoute } from "./site-navigation.js?v=20261208-support-email";
-import { renderPluginCatalogue } from "./plugin-catalogue.js?v=20261208-support-email";
+import { createSiteNavigation, resolveSiteRoute } from "./site-navigation.js?v=20261208-support-installers";
+import { renderPluginCatalogue } from "./plugin-catalogue.js?v=20261208-support-installers";
 import { renderContact, mountContact } from "./contact.js?v=20261124-audio-extras";
-import { renderHomeNews, mountHomeNews } from "./home-news.js?v=20261208-support-email";
+import { renderHomeNews, mountHomeNews } from "./home-news.js?v=20261208-support-installers";
 import { bindPressActions } from "./press-action.js?v=20261120-touch-taps";
 import { mountPreviewGate } from "./preview-gate.js?v=20261121-outside-footer";
 
